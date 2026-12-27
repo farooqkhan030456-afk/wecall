@@ -1,30 +1,27 @@
-<!DOCTYPE html>
-<html>
-<head>
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>WeCall</title>
+<meta name="viewport" content="width=device-width">
 <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
-<style>
-body{font-family:Arial;margin:0;background:#ece5dd;text-align:center}
-header{background:#075e54;color:#fff;padding:18px;font-size:30px;font-weight:bold;text-align:left}
-.box{background:#fff;margin:20px;padding:20px;border-radius:15px}
-input{width:90%;padding:16px;font-size:20px;border-radius:10px;border:1px solid #ccc;text-align:center}
-button{width:95%;padding:17px;margin-top:15px;font-size:20px;background:#25d366;color:#fff;border:0;border-radius:12px}
-#status{color:#075e54;font-size:18px}
-#remote{width:100%;height:70vh;background:#000;object-fit:cover;display:none}
-#local{width:110px;height:150px;position:fixed;right:15px;bottom:90px;border-radius:12px;object-fit:cover;display:none;background:#000}
-#end{background:#e53935;display:none}
-#accept{background:#25d366;display:none}
-#reject{background:#e53935;display:none}
-</style>
-</head>
-<body>
-<header>WeCall</header>
-<video id="remote" autoplay playsinline></video>
-<video id="local" autoplay muted playsinline></video>
-<div class="box" id="home">
-<p><b>1. Apna number likho</b></p>
-<input id="my" type="tel" placeholder="03001234567">
+<style>body{font-family:Arial;text-align:center;background:#ece5dd}input,button{width:90%;padding:16px;font-size:20px;margin:8px;border-radius:12px}button{background:#25d366;color:#fff;border:0}video{width:100%;background:#000}</style>
+<h1 style="color:#075e54">WeCall</h1>
+<video id="r" autoplay playsinline></video>
+<video id="l" autoplay muted playsinline style="width:100px"></video>
+<input id="my" type="tel" placeholder="Apna number">
 <button onclick="online()">Online Karo</button>
-<p id="status"></p>
-<p>
+<p id="s"></p>
+<input id="fr" type="tel" placeholder="Dost ka number">
+<button onclick="call()">Video Call Karo</button>
+<button id="a" style="display:none" onclick="ans()">Call Uthao</button>
+<button style="background:#e53935" onclick="location.reload()">Call Khatam</button>
+<script>
+let p,st,inc,c=n=>n.replace(/\D/g,'');
+async function online(){
+st=await navigator.mediaDevices.getUserMedia({video:1,audio:1});
+l.srcObject=st;
+p=new Peer('wecall-'+c(my.value));
+p.on('open',()=>s.textContent='Online: '+my.value);
+p.on('call',x=>{inc=x;s.textContent='Call aa rahi hai';a.style.display='block'});
+p.on('error',e=>alert(e.type));
+}
+function show(x){x.on('stream',v=>r.srcObject=v)}
+function call(){show(p.call('wecall-'+c(fr.value),st))}
+function ans(){inc.answer(st);show(inc)}
+</script>
