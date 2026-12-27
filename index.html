@@ -37,4 +37,6 @@ let mr,ch=[];async function voice(){if(mr&&mr.state=='recording'){mr.stop();vb.t
 async function cam(){st=await navigator.mediaDevices.getUserMedia({video:true,audio:true});l.srcObject=st}
 async function call(){await cam();let x=p.call('wecall-'+c(fr.value),st);x.on('stream',s=>r.srcObject=s)}
 function ans(){inc.answer(st);inc.on('stream',s=>r.srcObject=s);a.style.display='none'}
+</script><script>
+function make(){try{localStorage.nm=nm.value;localStorage.my=my.value.replace(/\D/g,'')}catch(e){}acc.style.display='none';home.style.display='block';p=new Peer('wecall-'+my.value.replace(/\D/g,''));p.on('open',()=>s.textContent='Online: '+nm.value);p.on('connection',x=>{conn=x;conn.on('data',got)});p.on('call',async x=>{inc=x;await cam();a.style.display='block'});p.on('error',e=>alert(e.type))}
 </script>
