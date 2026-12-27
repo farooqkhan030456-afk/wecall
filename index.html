@@ -1,27 +1,30 @@
 <!DOCTYPE html>
 <html>
 <head>
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>WeCall</title>
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <style>
-body{font-family:Arial;text-align:center;padding:40px;background:#f0f2f5}
-h1{color:#075e54;font-size:48px}
-input{width:90%;padding:18px;font-size:20px;border-radius:12px;border:1px solid #ccc;text-align:center}
-button{width:95%;padding:20px;margin-top:20px;font-size:24px;background:#25d366;color:white;border:0;border-radius:15px}
-p{color:#555;font-size:18px}
+body{font-family:Arial;margin:0;background:#ece5dd;text-align:center}
+header{background:#075e54;color:#fff;padding:18px;font-size:30px;font-weight:bold;text-align:left}
+.box{background:#fff;margin:20px;padding:20px;border-radius:15px}
+input{width:90%;padding:16px;font-size:20px;border-radius:10px;border:1px solid #ccc;text-align:center}
+button{width:95%;padding:17px;margin-top:15px;font-size:20px;background:#25d366;color:#fff;border:0;border-radius:12px}
+#status{color:#075e54;font-size:18px}
+#remote{width:100%;height:70vh;background:#000;object-fit:cover;display:none}
+#local{width:110px;height:150px;position:fixed;right:15px;bottom:90px;border-radius:12px;object-fit:cover;display:none;background:#000}
+#end{background:#e53935;display:none}
+#accept{background:#25d366;display:none}
+#reject{background:#e53935;display:none}
 </style>
 </head>
 <body>
-<h1>WeCall</h1>
-<p>Room ka naam likho, dost ko bhi yehi naam batao</p>
-<input id="room" placeholder="Misal: farooq123">
-<button onclick="call()">Video Call Karo</button>
-<script>
-function call(){
-var r=document.getElementById('room').value.trim();
-if(!r){alert('Pehle room ka naam likho');return;}
-location.href='https://meet.jit.si/WeCall-'+r;
-}
-</script>
-</body>
-</html>
+<header>WeCall</header>
+<video id="remote" autoplay playsinline></video>
+<video id="local" autoplay muted playsinline></video>
+<div class="box" id="home">
+<p><b>1. Apna number likho</b></p>
+<input id="my" type="tel" placeholder="03001234567">
+<button onclick="online()">Online Karo</button>
+<p id="status"></p>
+<p>
