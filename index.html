@@ -42,4 +42,9 @@ function make(){try{localStorage.nm=nm.value;localStorage.my=my.value.replace(/\
 </script>
 <script>
 let eb=document.createElement('button');eb.innerText='📞 Call Kato';eb.style='position:fixed;bottom:90px;right:15px;z-index:9999;background:red;color:white;border:0;border-radius:30px;padding:14px 18px;font-size:16px';eb.onclick=()=>{try{inc&&inc.close()}catch(e){}try{conn&&conn.close()}catch(e){}try{st&&st.getTracks().forEach(t=>t.stop())}catch(e){}location.reload()};document.body.appendChild(eb);
+</script><script>
+let clean=n=>String(n).replace(/\D/g,'');
+join=function(){conn=p.connect('wecall-'+clean(num.value));conn.on('open',()=>show('Connect ho gaya'));conn.on('data',got)};
+call=async function(){await cam();inc=p.call('wecall-'+clean(num.value),st);inc.on('stream',s=>{r.srcObject=s})};
+if(localStorage.my){try{p.destroy()}catch(e){}p=new Peer('wecall-'+clean(localStorage.my));p.on('connection',c=>{conn=c;c.on('data',got);c.on('open',()=>show('Dost connect ho gaya'))});p.on('call',c=>{inc=c;a.style.display='block'});p.on('error',e=>show('Error: '+e.type))}
 </script>
