@@ -4,13 +4,24 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>WeCall</title>
 <style>
-body{font-family:sans-serif;text-align:center;padding:40px;background:#111;color:#fff}
-button{background:#25D366;color:#fff;border:0;padding:16px 32px;font-size:20px;border-radius:30px}
+body{font-family:Arial;text-align:center;padding:40px;background:#f0f2f5}
+h1{color:#075e54;font-size:48px}
+input{width:90%;padding:18px;font-size:20px;border-radius:12px;border:1px solid #ccc;text-align:center}
+button{width:95%;padding:20px;margin-top:20px;font-size:24px;background:#25d366;color:white;border:0;border-radius:15px}
+p{color:#555;font-size:18px}
 </style>
 </head>
 <body>
 <h1>WeCall</h1>
-<p>Assalamualaikum bhai, app live ho gayi hai!</p>
-<button>Call Karo</button>
+<p>Room ka naam likho, dost ko bhi yehi naam batao</p>
+<input id="room" placeholder="Misal: farooq123">
+<button onclick="call()">Video Call Karo</button>
+<script>
+function call(){
+var r=document.getElementById('room').value.trim();
+if(!r){alert('Pehle room ka naam likho');return;}
+location.href='https://meet.jit.si/WeCall-'+r;
+}
+</script>
 </body>
 </html>
