@@ -1,27 +1,25 @@
 <meta name="viewport" content="width=device-width">
 <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
-<style>body{font-family:Arial;text-align:center;background:#ece5dd}input,button{width:90%;padding:16px;font-size:20px;margin:8px;border-radius:12px}button{background:#25d366;color:#fff;border:0}video{width:100%;background:#000}</style>
-<h1 style="color:#075e54">WeCall</h1>
-<video id="r" autoplay playsinline></video>
-<video id="l" autoplay muted playsinline style="width:100px"></video>
+<style>body{font-family:Arial;background:#ece5dd;margin:0}header{background:#075e54;color:#fff;padding:15px;font-size:26px}input,button{width:92%;padding:15px;font-size:18px;margin:6px;border-radius:12px}button{background:#25d366;color:#fff;border:0}#chat{height:300px;overflow:auto;padding:10px}.m{background:#fff;padding:10px;margin:6px;border-radius:10px;max-width:80%}.me{background:#dcf8c6;margin-left:auto}img,video{max-width:90%}</style>
+<header>WeCall</header>
+<div id="acc">
+<input id="nm" placeholder="Apna naam">
 <input id="my" type="tel" placeholder="Apna number">
-<button onclick="online()">Online Karo</button>
+<input id="dp" type="file" accept="image/*">
+<button onclick="make()">Account Banao</button>
+</div>
+<div id="home" style="display:none">
 <p id="s"></p>
 <input id="fr" type="tel" placeholder="Dost ka number">
+<button onclick="join()">Dost se Joro</button>
 <button onclick="call()">Video Call Karo</button>
+<div id="chat"></div>
+<input id="msg" placeholder="Message likho">
+<button onclick="send()">Bhejo</button>
+<input id="file" type="file" accept="image/*,video/*">
+<button onclick="sendFile()">Photo/Video Bhejo</button>
+<button id="vb" onclick="voice()">Voice Message</button>
+</div>
+<video id="r" autoplay playsinline></video>
+<video id="l" autoplay muted playsinline style="width:100px"></video>
 <button id="a" style="display:none" onclick="ans()">Call Uthao</button>
-<button style="background:#e53935" onclick="location.reload()">Call Khatam</button>
-<script>
-let p,st,inc,c=n=>n.replace(/\D/g,'');
-async function online(){
-st=await navigator.mediaDevices.getUserMedia({video:1,audio:1});
-l.srcObject=st;
-p=new Peer('wecall-'+c(my.value));
-p.on('open',()=>s.textContent='Online: '+my.value);
-p.on('call',x=>{inc=x;s.textContent='Call aa rahi hai';a.style.display='block'});
-p.on('error',e=>alert(e.type));
-}
-function show(x){x.on('stream',v=>r.srcObject=v)}
-function call(){show(p.call('wecall-'+c(fr.value),st))}
-function ans(){inc.answer(st);show(inc)}
-</script>
