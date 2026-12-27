@@ -49,4 +49,8 @@ call=async function(){await cam();inc=p.call('wecall-'+clean(num.value),st);inc.
 if(localStorage.my){try{p.destroy()}catch(e){}p=new Peer('wecall-'+clean(localStorage.my));p.on('connection',c=>{conn=c;c.on('data',got);c.on('open',()=>show('Dost connect ho gaya'))});p.on('call',c=>{inc=c;a.style.display='block'});p.on('error',e=>show('Error: '+e.type))}
 </script><script>
 setTimeout(()=>{try{p.destroy()}catch(e){}p=new Peer('wecall-'+clean(localStorage.my));p.on('connection',c=>{conn=c;c.on('data',got);c.on('open',()=>show('Dost connect ho gaya'))});p.on('call',c=>{inc=c;a.style.display='block'})},2500);
+</script><script>
+join=function(){conn=p.connect('wecall2-'+clean(num.value));conn.on('open',()=>show('Connect ho gaya'));conn.on('data',got)};
+call=async function(){await cam();inc=p.call('wecall2-'+clean(num.value),st);inc.on('stream',s=>{r.srcObject=s})};
+setTimeout(()=>{try{p.destroy()}catch(e){}p=new Peer('wecall2-'+clean(localStorage.my));p.on('connection',c=>{conn=c;c.on('data',got);c.on('open',()=>show('Dost connect ho gaya'))});p.on('call',c=>{inc=c;a.style.display='block'})},3000);
 </script>
