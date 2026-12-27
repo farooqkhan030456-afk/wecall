@@ -22,4 +22,12 @@
 </div>
 <video id="r" autoplay playsinline></video>
 <video id="l" autoplay muted playsinline style="width:100px"></video>
-<button id="a" style="display:none" onclick="ans()">Call Uthao</button>
+<button id="a" style="display:none" onclick="ans()">Call Uthao</button><script>
+let p,st,inc,conn,c=n=>n.replace(/\D/g,'');
+function show(t,me){let d=document.createElement('div');d.className='m'+(me?' me':'');d.innerHTML=t;chat.append(d);chat.scrollTop=99999}
+function make(){localStorage.nm=nm.value;localStorage.my=c(my.value);start()}
+function start(){acc.style.display='none';home.style.display='block';p=new Peer('wecall-'+localStorage.my);p.on('open',()=>s.textContent='Online: '+localStorage.nm+' '+localStorage.my);p.on('connection',x=>{conn=x;conn.on('data',got)});p.on('call',async x=>{inc=x;await cam();a.style.display='block'});p.on('error',e=>alert(e.type))}
+if(localStorage.my)start();
+function join(){conn=p.connect('wecall-'+c(fr.value));conn.on('open',()=>show('Dost se jur gaye'));conn.on('data',got)}
+function send(){conn.send({t:'text',v:msg.value});show(msg.value,1);msg.value=''}
+</script>
