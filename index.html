@@ -40,3 +40,6 @@ function ans(){inc.answer(st);inc.on('stream',s=>r.srcObject=s);a.style.display=
 </script><script>
 function make(){try{localStorage.nm=nm.value;localStorage.my=my.value.replace(/\D/g,'')}catch(e){}acc.style.display='none';home.style.display='block';p=new Peer('wecall-'+my.value.replace(/\D/g,''));p.on('open',()=>s.textContent='Online: '+nm.value);p.on('connection',x=>{conn=x;conn.on('data',got)});p.on('call',async x=>{inc=x;await cam();a.style.display='block'});p.on('error',e=>alert(e.type))}
 </script>
+<script>
+let eb=document.createElement('button');eb.innerText='📞 Call Kato';eb.style='position:fixed;bottom:90px;right:15px;z-index:9999;background:red;color:white;border:0;border-radius:30px;padding:14px 18px;font-size:16px';eb.onclick=()=>{try{inc&&inc.close()}catch(e){}try{conn&&conn.close()}catch(e){}try{st&&st.getTracks().forEach(t=>t.stop())}catch(e){}location.reload()};document.body.appendChild(eb);
+</script>
